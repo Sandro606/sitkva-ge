@@ -1,12 +1,44 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { BookOpen, Sparkles, Trophy, Search, ArrowRight } from 'lucide-react';
-import { storiesData, dictionaryData } from '../data/sampleData';
+import { dictionaryData } from '../data/sampleData';
+import apiClient from '../api/client';
 import SectionHeader from '../components/SectionHeader';
 import StoryCard from '../components/StoryCard';
 
+const accents = [
+  'from-[#FDE68A] to-[#FCA5A5]',
+  'from-[#FED7AA] to-[#FDBA74]',
+  'from-[#A7F3D0] to-[#6EE7B7]',
+];
+
 export default function HomePage() {
-  const featuredStories = storiesData.filter((s) => s.featured);
+  const [featuredStories, setFeaturedStories] = useState([]);
   const wordOfTheDay = dictionaryData[0];
+
+  useEffect(() => {
+    apiClient
+      .get('/stories?page=1&limit=3')
+      .then((res) => {
+        const mapped = (res.data.data || []).map((s, idx) => ({
+          id: s._id,
+          title: s.title,
+          author: s.authorName || s.author?.name || 'ავტორი',
+          category: s.topic || 'მოთხრობა',
+          level: s.difficulty || 'დამწყები',
+          readingTime: '5 წთ',
+          excerpt: s.content?.slice(0, 150) + (s.content?.length > 150 ? '...' : ''),
+          publicationInfo: s.publicationInfo || '',
+          sourceUrl: s.sourceUrl || '',
+          isCatalog: Boolean(s.isCatalog),
+          accent: accents[idx % accents.length],
+        }));
+        setFeaturedStories(mapped);
+      })
+      .catch(() => {
+        setFeaturedStories([]);
+      });
+  }, []);
 
   return (
     <div>
