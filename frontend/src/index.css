@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Noto Sans Georgian", system-ui, -apple-system, sans-serif;
+  --color-cream: #FFFBF5;
+  --color-sand: #F7EFE5;
+  --color-terracotta: #D95D39;
+  --color-terracotta-dark: #B84726;
+  --color-amber-warm: #F59E0B;
+  --color-forest: #2D6A4F;
+  --color-ink: #2C2420;
+  --color-muted: #6B5E57;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+  }
+}
