@@ -84,7 +84,8 @@ const authenticWorks = [
 ];
 
 async function seed() {
-  await connectDB();
+  const connected = await connectDB();
+  if (!connected) process.exit(1);
   for (const work of authenticWorks) {
     await Story.findOneAndUpdate(
       { title: work.title, isCatalog: true },

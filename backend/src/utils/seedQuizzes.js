@@ -222,7 +222,8 @@ const quizzesData = [
 ];
 
 async function seedQuizzes() {
-  await connectDB();
+  const connected = await connectDB();
+  if (!connected) process.exit(1);
 
   let systemUser = await User.findOne({ email: 'system@sitkva.ge' });
   if (!systemUser) {
