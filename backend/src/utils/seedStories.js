@@ -1,8 +1,10 @@
+import { fileURLToPath } from 'url';
+import path from 'path';
 import './../config/env.js';
 import { connectDB } from '../config/db.js';
 import { Story } from '../models/Story.model.js';
 
-const authenticWorks = [
+export const authenticWorks = [
   {
     title: 'დედა ენა (რჩეული საკითხავი)',
     authorName: 'იაკობ გოგებაშვილი',
@@ -97,7 +99,13 @@ async function seed() {
   process.exit(0);
 }
 
-seed().catch((err) => {
-  console.error('Seed failed:', err.message);
-  process.exit(1);
-});
+const isDirectRun =
+  process.argv[1] &&
+  path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+
+if (isDirectRun) {
+  seed().catch((err) => {
+    console.error('Seed failed:', err.message);
+    process.exit(1);
+  });
+}

@@ -1,9 +1,11 @@
+import { fileURLToPath } from 'url';
+import path from 'path';
 import '../config/env.js';
 import { connectDB } from '../config/db.js';
 import { Vocabulary } from '../models/Vocabulary.model.js';
 import { User } from '../models/User.model.js';
 
-const dictionaryWords = [
+export const dictionaryWords = [
   // 1. ბუნება (13)
   { word: 'მწვერვალი', category: 'ბუნება', definition: 'მთის ყველაზე მაღალი წერტილი.', synonyms: ['კენწერო', 'თხემი'], exampleSentence: 'ალპინისტებმა მზის ამოსვლისას მწვერვალს მიაღწიეს.' },
   { word: 'ნაკადული', category: 'ბუნება', definition: 'მცირე ზომის გამდინარე წყალი.', synonyms: ['რუ', 'წყარო'], exampleSentence: 'ტყეში გამჭვირვალე ნაკადული მიედინებოდა.' },
@@ -124,7 +126,13 @@ async function seedDictionary() {
   process.exit(0);
 }
 
-seedDictionary().catch((err) => {
-  console.error('Dictionary seed failed:', err.message);
-  process.exit(1);
-});
+const isDirectRun =
+  process.argv[1] &&
+  path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+
+if (isDirectRun) {
+  seedDictionary().catch((err) => {
+    console.error('Dictionary seed failed:', err.message);
+    process.exit(1);
+  });
+}

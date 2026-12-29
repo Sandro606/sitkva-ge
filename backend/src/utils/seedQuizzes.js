@@ -1,9 +1,11 @@
+import { fileURLToPath } from 'url';
+import path from 'path';
 import '../config/env.js';
 import { connectDB } from '../config/db.js';
 import { Quiz } from '../models/Quiz.model.js';
 import { User } from '../models/User.model.js';
 
-const quizzesData = [
+export const quizzesData = [
   {
     title: 'ქართული ანდაზების მნიშვნელობა',
     description: 'შეამოწმე, რამდენად კარგად იცნობ ქართულ ხალხურ ანდაზებსა და მათ სიბრძნეს.',
@@ -248,7 +250,13 @@ async function seedQuizzes() {
   process.exit(0);
 }
 
-seedQuizzes().catch((err) => {
-  console.error('Quiz seed failed:', err.message);
-  process.exit(1);
-});
+const isDirectRun =
+  process.argv[1] &&
+  path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+
+if (isDirectRun) {
+  seedQuizzes().catch((err) => {
+    console.error('Quiz seed failed:', err.message);
+    process.exit(1);
+  });
+}
