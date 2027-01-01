@@ -29,10 +29,17 @@ router.post('/', async (req, res, next) => {
     }
 
     const providedSecret = req.headers['x-seed-secret'];
-    if (!providedSecret || !safeCompare(providedSecret, expectedSecret)) {
+    if (!providedSecret) {
       return res.status(403).json({
         status: 'error',
-        message: 'Forbidden',
+        message: 'Missing x-seed-secret header',
+      });
+    }
+
+    if (!safeCompare(providedSecret, expectedSecret)) {
+      return res.status(403).json({
+        status: 'error',
+        message: 'x-seed-secret does not match SEED_SECRET',
       });
     }
 
